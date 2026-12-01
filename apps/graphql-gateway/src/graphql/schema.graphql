@@ -73,6 +73,7 @@ type LoanProgram {
 
 type ApplicationResponse {
   id: ID!
+  applicationId: ID!
   question: String!
   answer: String
   updatedAt: DateTime

@@ -2,11 +2,11 @@ import express from "express";
 import { applications, responses } from "./data.js";
 
 
-const app = express();
+const app = express(); //An express application is created, which will be used to define routes and handle incoming HTTP requests.
 const PORT = 4002;
 
-app.use(express.json());
-
+app.use(express.json()); //Use this otherwise the request body will be undefined. This middleware parses incoming JSON requests and makes the data available in req.body.
+                        //If the request body is not parsed, it will be undefined, and the server won't be able to access the data sent by the client.
 // Health check
 app.get("/health", (_req, res) => {
   res.status(200).json({
@@ -48,12 +48,6 @@ app.patch(
         if(!application) {
             return res.status(404).json({
                 message: "Application not found"
-            });
-        }
-
-        if(!application.responseIds.includes(responseId)) {
-            return res.status(404).json({
-                message: "Response not associated with this application"
             });
         }
 

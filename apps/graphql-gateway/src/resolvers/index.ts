@@ -98,11 +98,10 @@ export const resolvers = {
       ),
 
     responses: (parent: any) =>
-      parent.responseIds.map((id: string) =>
-        data.responses.find(
-          (response: any) => response.id === id
-        )
+      data.responses.filter(
+        (response: any) => response.applicationId === parent.id
       ),
+      
 
     documents: (parent: any) =>
       parent.documentIds.map((id: string) =>

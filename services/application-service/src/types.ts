@@ -26,7 +26,6 @@ export interface Application {
   farmId: string;
   loanProgramId: string;
   participants: ApplicationParticipant[];
-  responseIds: string[];
   documentIds: string[];
 }
 
