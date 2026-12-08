@@ -11,12 +11,6 @@ import {
 import path from "node:path";
 
 export class LocalStorage implements StorageProvider {
-    //StorageProvider implementation that saves files to the local file system.
-    //Why remake save, read, and delete methods?
-    //Because the LocalStorage class is implementing the StorageProvider interface, which defines the contract for how storage operations should be performed.
-    //The save, read, and delete methods are part of that contract, and they need to be implemented in a way that is specific to the local file system.
-    //I forget that interfaces are just contracts, and they don't provide any implementation details. The LocalStorage class is responsible for providing the actual implementation of those methods.
-
   private readonly rootDirectory = path.resolve(
     process.cwd(),
     "uploads"
@@ -24,8 +18,10 @@ export class LocalStorage implements StorageProvider {
 
   private getFilePath(key: string): string {
 
-    //Example: If the rootDirectory is "/home/user/project/uploads" and the key is "file.txt", then the filePath will be "/home/user/project/uploads/file.txt".
     const filePath = path.resolve(this.rootDirectory, key);
+
+    console.log("Root directory:", this.rootDirectory);
+    console.log("File path:", filePath);
 
     if (!filePath.startsWith(this.rootDirectory + path.sep)) {
       throw new Error("Invalid storage key");
